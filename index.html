@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DraftFlow | A winning proposal in 60 seconds.</title>
+    <meta name="description" content="AI-powered proposal generator for agencies, consultants, and freelancers. Turn project details into professional proposals instantly.">
+    
+    <!-- Google Fonts: Playfair Display & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container container">
+            <div class="logo">DraftFlow</div>
+            <div class="nav-tagline">// proposal generator</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content container">
+            <div class="hero-label animate-fade">// AI-Powered Proposal Generation</div>
+            <h1 class="hero-title">
+                <span class="word">Stop</span> 
+                <span class="word">Spending</span> 
+                <span class="word accent-text">Hours</span><br>
+                <span class="word">on</span> 
+                <span class="word">Proposals.</span>
+            </h1>
+            <p class="hero-subtext animate-fade-delay">
+                Fill in six fields. Get a professional, client-ready proposal in under 60 seconds. Built for agencies, consultants, and freelancers who close deals.
+            </p>
+            
+            <div class="hero-badges animate-fade-delay-2">
+                <span class="badge badge-rotated">60 Second Generation</span>
+                <span class="badge">8 Sections</span>
+                <span class="badge">Copy Ready</span>
+            </div>
+
+            <div class="hero-cta animate-fade-delay-2">
+                <span class="cta-text">Generate Your First Proposal ↓</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Section -->
+    <section class="app-section" id="generator">
+        <div class="container app-grid">
+            <!-- Left Column: Input Form -->
+            <div class="input-panel reveal">
+                <div class="section-tag">// Project Details</div>
+                <form id="proposal-form" class="form-stack">
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="bizName">Your business name</label>
+                            <input type="text" id="bizName" required placeholder="e.g. Apex Design Studio">
+                        </div>
+                        <div class="field-group">
+                            <label for="clientName">Client name or company</label>
+                            <input type="text" id="clientName" required placeholder="e.g. Global Tech Inc.">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="service">What service are you providing?</label>
+                        <input type="text" id="service" required placeholder="e.g. Website redesign, SEO campaign, brand identity">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="problem">What problem does the client have?</label>
+                        <textarea id="problem" rows="4" required placeholder="e.g. Their current site is outdated and losing them leads"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="timeline">Your proposed timeline</label>
+                            <input type="text" id="timeline" required placeholder="e.g. 4 weeks, 3 months">
+                        </div>
+                        <div class="field-group">
+                            <label for="price">Your price</label>
+                            <input type="text" id="price" required placeholder="e.g. $2,500, $4,000">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="btn-primary ripple-trigger">
+                        <span class="btn-text">Generate Proposal</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Output Area -->
+            <div class="output-panel reveal" id="output-container">
+                <!-- Empty State -->
+                <div id="empty-state" class="output-card card-dashed">
+                    <div class="empty-icon">≡</div>
+                    <p class="empty-text">Your proposal will appear here</p>
+                    <p class="empty-subtext">Takes about 15 seconds</p>
+                </div>
+
+                <!-- Error State (Hidden by default) -->
+                <div id="error-state" class="output-card hidden">
+                    <div class="error-content">
+                        <p class="error-msg">Failed to generate proposal. Please check your API key and try again.</p>
+                        <button class="btn-secondary" onclick="location.reload()">Reset App</button>
+                    </div>
+                </div>
+
+                <!-- Result State (Hidden by default) -->
+                <div id="proposal-result" class="output-card hidden">
+                    <div id="proposal-content" class="proposal-body">
+                        <!-- Content will be injected here -->
+                    </div>
+                    <div class="proposal-actions">
+                        <button id="copy-btn" class="btn-primary">Copy Proposal</button>
+                        <button id="regenerate-btn" class="btn-secondary">Regenerate ↑</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-tag">// The Process</div>
+            <h2 class="process-title">Three steps to a closed deal.</h2>
+            
+            <div class="process-grid">
+                <!-- Step 1 -->
+                <div class="process-card reveal">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Fill the brief</h3>
+                    <p class="step-text">Six fields about your project, client, and price. Takes two minutes.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-card reveal">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Generate instantly</h3>
+                    <p class="step-text">AI writes a professional 8-section proposal tailored to your specific project and client.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-card reveal">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Copy and send</h3>
+                    <p class="step-text">One click copies the entire proposal. Paste it into your email. Close the deal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-left">DraftFlow</div>
+            <div class="footer-center">Built for people who close deals.</div>
+            <div class="footer-right">© 2025 DraftFlow</div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

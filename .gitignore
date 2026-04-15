@@ -1,0 +1,10 @@
+# API Keys
+config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
